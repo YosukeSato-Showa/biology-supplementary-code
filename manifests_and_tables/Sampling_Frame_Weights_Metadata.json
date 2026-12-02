@@ -1,0 +1,12 @@
+{
+  "Epilepsy_Total_6s_Windows": 308520.6,
+  "Epilepsy_Detector_Pos_Windows": 4973,
+  "Epilepsy_Detector_Neg_Windows": 303547.6,
+  "Referral_Total_6s_Windows": 60803.7,
+  "Referral_Detector_Pos_Windows": 273,
+  "Referral_Detector_Neg_Windows": 60530.7,
+  "Sampled_Epilepsy_Pos": 40,
+  "Sampled_Referral_Pos": 30,
+  "Sampled_Epilepsy_RandomNeg": 30,
+  "Sampled_Referral_RandomNeg": 20
+}

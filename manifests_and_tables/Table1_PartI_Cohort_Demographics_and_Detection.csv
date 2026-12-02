@@ -1,0 +1,17 @@
+Metric,Epilepsy_N100,NonEpilepsy_Referral_N100,Test_or_Spec,p_value
+Initial Base Pool (Sessions / EDF Files),530 / 2257,168 / 564,Complete TUEP v3.0.0,—
+Analyzed Interictal Pool (Sessions / EDFs),528 / 2136,168 / 480,After QC & Ictal Masking,—
+Native Sampling Rates (Retained EDFs),250Hz: 388 (18.2%); 256Hz: 1478 (69.2%); ≥400Hz: 270 (12.6%),250Hz: 302 (62.9%); 256Hz: 170 (35.4%); ≥400Hz: 8 (1.7%),Resampled to Common 250 Hz,—
+EDFs w/ Masked Seizures (±30 s Buffer),"128 Total (39,361.4 s); 111 Retained (29,450.7 s)",0 EDFs (0.0 s),Annotated Seizure Mask,—
+"Sessions per Subject, Mean±SD (Med [IQR])",5.3±5.9 (3 [2–6]),1.7±1.5 (1 [1–2]),Mann–Whitney U,1.02e-12
+"Interictal Duration (min), Med [IQR]",75.2 [40.3–313.9],24.2 [20.6–44.1],Mann–Whitney U,2.91e-11
+"Age (years), Mean±SD (Med [IQR])",52.6±16.1 (53 [44–64]),59.6±18.2 (60 [48–76]),Welch t / MWU,0.0044 / 0.0032
+"Sex, Female n (%)",59 (59%),50 (50%),Fisher's Exact,0.2559
+"Active ASM Therapy, n (%)",86 (86%),6 (6%),Fisher's Exact,2.22e-33
+"Occipital Vigilance Ratio (α/δ), Med [IQR]",0.52 [0.29–1.91],0.59 [0.25–1.59],Mann–Whitney U,0.6752
+"Subjects w/ ≥1 Detected Event, n (%)",57 (57%),32 (32%),Fisher's Exact,0.0006
+Total Independent Locked Events (≥6.0 s),4984 (1.61% coverage),273 (0.45% coverage),Post-Blink/EMG Veto,—
+"Event Rate (events/h), Med [IQR]",0.90 [0.00–5.64],0.00 [0.00–1.41],Mann–Whitney U,0.0001
+Subjects w/ ≥10-s Spike-Free Epochs,100 (100%),100 (100%),Continuous Silence,1.0000
+Unilateral (≥80%) vs. Bilateral/Multifocal,17/57 (29.8%) vs. 40/57 (70.2%),—,Spatial Distribution,—
+Part II. Documented Clinical History & Comorbidities,,,,

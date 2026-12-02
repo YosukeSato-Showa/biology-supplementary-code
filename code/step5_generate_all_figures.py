@@ -342,26 +342,61 @@ def main():
     save_png_and_tiff(fig4, "Figure4_PeriIED_LME_Trajectories_and_MultiLag")
 
     # ==========================================================================
-    # FIGURE S1: Isotropic Card-Layout Participant & EDF Flowchart
-    build_clean_flowchart()
+    # FIGURE S1: Complete STROBE-Style Participant, Session & EDF Flowchart
+    # ==========================================================================
+    figs1, ax = plt.subplots(figsize=(11.6, 8.8), dpi=600)
+    ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis('off')
+
+    def draw_box(txt, x, y, w, h, fc='#F8F9F9'):
+        ax.add_patch(patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.6", facecolor=fc, edgecolor='#1C2833', lw=1.5))
+        ax.text(x + w/2, y + h/2, txt, ha='center', va='center', fontsize=8.8, fontweight='bold')
+
+    def draw_arr(x1, y1, x2, y2):
+        ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='-|>', lw=1.5, color='#1C2833', mutation_scale=14))
+
+    draw_box("TUH EEG Epilepsy Corpus (v3.0.0) Complete Unfiltered Cohort\n"
+             "N = 200 Subjects  |  698 Recording Sessions  |  2,821 EDF Files\n"
+             "[Epilepsy: 100 Subjects, 530 Sessions, 2,257 EDFs   |   Non-Epilepsy Referrals: 100 Subjects, 168 Sessions, 564 EDFs]",
+             8, 85, 84, 11.5, '#EBF5FB')
+    draw_box("Unified Preprocessing, Ictal Masking & Artifact-Veto Quality Control\n"
+             "18-ch Longitudinal TCP Bipolar Montage, 250 Hz Resampling, 60/120 Hz Notch, 0.5–6 Hz Ocular Blink & 65–115 Hz EMG Veto\n"
+             "Annotated Seizures Masked (+/-30 s in 128 EDFs; 29,450.6 s removed)  |  Excluded EDFs: 180 (<20 s), 14 (missing ch), 11 (pure ictal)",
+             10, 67.5, 80, 11.5, '#FDFEFE')
+    draw_arr(50, 85, 50, 79)
+
+    draw_box("Analyzed Epilepsy Interictal Cohort\n100 Subjects  |  528 Sessions  |  2,136 EDFs\nActive ASM: 86%  |  4,984 Locked Cortical IEDs (1.61% coverage)",
+             6, 50, 41, 11.5, '#FADBD8')
+    draw_box("Analyzed Non-Epilepsy Clinical Referral Cohort\n100 Subjects  |  168 Sessions  |  480 EDFs\nActive ASM: 6%  |  273 Sharp Transients (0.45% coverage)",
+             53, 50, 41, 11.5, '#D6EAF8')
+    draw_arr(34, 67.5, 26.5, 61.5); draw_arr(66, 67.5, 73.5, 61.5)
+
+    draw_box("Analysis 1: Static Whole-Scalp GOR & Multivariable Confounder OLS\n"
+             f"Full Cohort N = 200 (100 Epilepsy vs 100 Non-Epilepsy Referrals)  +  1:1 Age-Matched Sensitivity Subset N = {len(df_match)} (87 vs 87, p = 0.197)",
+             10, 33, 80, 10.5, '#FCF3CF')
+    draw_arr(26.5, 50, 38, 43.5); draw_arr(73.5, 50, 62, 43.5)
+
+    draw_box("Analysis 2: Spike-Free Background GOR (≥10-s Silence)\n"
+             "100/100 Subjects in Both Groups Have ≥10-s Spike-Free Epochs\n"
+             "Focal Proxy Comparison (≥1 Detected Event): Epilepsy n = 57, Referrals n = 32",
+             6, 12, 41, 14, '#EAFAF1')
+    draw_box("Analysis 3: Event-Related Peri-IED Dynamics (Subject-Clustered GEE)\n"
+             "Epilepsy Cortical IEDs: n = 57 Subjects (4,384 Evaluated Events)\n"
+             "Specificity Controls: Same-IED Random Ch, Spike-Free Null & Referrals (n = 32, 273 Events)",
+             53, 12, 41, 14, '#F5EEF8')
+    draw_arr(34, 33, 26.5, 26); draw_arr(66, 33, 73.5, 26)
+
+    plt.tight_layout()
+    save_png_and_tiff(figs1, "FigureS1_Participant_Flowchart")
 
     # ==========================================================================
     # FIGURE S2: Representative 10-s 18-ch EEG + Blinded Validation + Detection Rates
     # ==========================================================================
-    val_key_csv = os.path.join(VAL_DIR, "Blinded_200_Epochs_Validation_Key.csv")
-    if os.path.exists(val_key_csv):
-        df_key = pd.read_csv(val_key_csv)
-        ep_pos_cands = df_key[(df_key["Detector_Call"] == 1) & (df_key["Group"] == "Epilepsy") &
-                              (df_key["Broadband_PeakToPeak_uV"].between(110, 240)) &
-                              (~df_key["Primary_Channel"].str.startswith("FP"))]
-        rep_row = ep_pos_cands.iloc[0] if len(ep_pos_cands) > 0 else df_key[df_key["Detector_Call"] == 1].iloc[0]
-    else:
-        rep_row = {"File_ID": "aaaaanog_s003_t001", "Center_Sample_250Hz": 1094, "Primary_Channel": "P4-O2"}
-    tuep_root = os.environ.get("TUEP_ROOT", "./tuh_eeg_epilepsy_v3.0.0")
-    if "EDF_Path" in df_files.columns:
-        path_map = dict(zip(df_files["File_ID"], df_files["EDF_Path"]))
-    else:
-        path_map = {fid: os.path.join(tuep_root, rp) for fid, rp in zip(df_files["File_ID"], df_files["Relative_TUEP_Path"])}
+    df_key = pd.read_csv(os.path.join(VAL_DIR, "Blinded_200_Epochs_Validation_Key.csv"))
+    path_map = dict(zip(df_files['File_ID'], df_files['EDF_Path']))
+    ep_pos_cands = df_key[(df_key['Detector_Call'] == 1) & (df_key['Group'] == 'Epilepsy') &
+                          (df_key['Broadband_PeakToPeak_uV'].between(110, 240)) &
+                          (~df_key['Primary_Channel'].str.startswith('FP'))]
+    rep_row = ep_pos_cands.iloc[0] if len(ep_pos_cands) > 0 else df_key[df_key['Detector_Call'] == 1].iloc[0]
 
     bip_rep, _, _, _ = load_and_extract_bipolar(path_map[rep_row['File_ID']])
     sos_clin = signal.butter(3, [0.53, 70.0], btype='bandpass', fs=TARGET_SFREQ, output='sos')
@@ -476,6 +511,7 @@ def main():
     save_png_and_tiff(figs3, "FigureS3_Surrounding_GOR_and_Regional_Controls")
 
     print("=" * 82)
+    build_clean_flowchart()
     print(" ALL 7 FINAL FIGURES (PNG + 600-DPI LZW TIFF) VERIFIED AND COMPLETE.")
     print("=" * 82)
 
@@ -567,7 +603,7 @@ def build_clean_flowchart():
         [
             "18-Channel Longitudinal TCP Bipolar Montage, 250 Hz Resampling, 60/120 Hz Notch",
             "0.5–6 Hz Frontopolar Ocular Blink Veto, 65–115 Hz EMG Veto & Mirror-Pop Rejection",
-            "Annotated Seizures Masked (±30 s Buffer: 128 Total EDFs [39,361.4 s]; 111 Retained [29,450.7 s])",
+            "Annotated Seizures Masked (±30 s Buffer in 128 EDFs; 29,450.6 s Ictal Data Removed)",
             "Excluded EDFs: n = 205 (180 Duration < 20 s; 14 Missing 10–20 Leads; 11 Purely Ictal)"
         ],
         hdr_color='#2C3E50', body_color='#FBFCFC'

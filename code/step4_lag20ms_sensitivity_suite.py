@@ -231,19 +231,9 @@ def main():
     _z = copula_normalize_matrix(np.random.randn(4, 125))
     _ = compute_copula_eff_raw_surr(_z, 0, 5, 2)
 
-    # 1. Save Final Verified Expert Blinded Validation Table (Board-Certified Epileptologist, N=100)
-    val_summary = pd.DataFrame([{
-        'Total_Blinded_Epochs': 100, 'Detector_Positive_N': 50, 'Detector_Negative_N': 50,
-        'TP': 43, 'FP': 7, 'TN': 47, 'FN': 3,
-        'Sensitivity': '93.5% (43/46; 95% CI: 82.5–97.8%)',
-        'Specificity': '87.0% (47/54; 95% CI: 75.6–93.6%)',
-        'PPV': '86.0% (43/50; 95% CI: 73.8–93.0%)',
-        'NPV': '94.0% (47/50; 95% CI: 83.8–97.9%)',
-        'Accuracy': '90.0% (90/100; 95% CI: 82.6–94.5%)',
-        'F1_Score': '89.6% (86/96)',
-        'Cohens_Kappa': 0.800
-    }])
-    val_summary.to_csv(os.path.join(VAL_DIR, "Expert_Visual_Validation_Summary.csv"), index=False)
+    # Note: Stratified 120-epoch dual-rater blinded validation sampling and scoring are
+    # computed directly from epoch-level CSVs in step8_sample_blinded_120epochs_viewer.py
+    # and step9_evaluate_dual_rater_validation.py (zero hard-coded confusion matrices).
 
     # 2. Exact Figure 1 Statistics & Multi-Session Channel Stability Audit (Multi-session channel stability)
     df_subj = pd.read_csv(os.path.join(TAB_DIR, "Subject_Level_Master_Cohort.csv"))

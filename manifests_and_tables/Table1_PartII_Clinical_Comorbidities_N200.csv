@@ -1,9 +1,0 @@
-Clinical_Variable,Epilepsy_N100,NonEpilepsy_N100,Fisher_p
-Electrographic Seizure,21 (21%),2 (2%),2.4951627229445868e-05
-Clinical Seizure,23 (23%),1 (1%),7.991118952414475e-07
-Stroke,12 (12%),21 (21%),0.1266291345347511
-TBI,11 (11%),5 (5%),0.1912719200178156
-Alzheimer's,0 (0%),2 (2%),0.4974874371859296
-Dementia,5 (5%),9 (9%),0.4067638554077696
-Depression,8 (8%),1 (1%),0.0348991519721157
-Anxiety,4 (4%),3 (3%),1.0
